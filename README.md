@@ -105,6 +105,64 @@ An experimental application for scene analysis and cinematic-content workflows, 
 
 ---
 
+## New projects — MLOps, cloud ML & computer vision
+
+### [LakeHouse — Azure Databricks to Azure ML](https://github.com/Kaido3016/LakeHouse)
+
+**Azure MLOps · Governed data · Model registry · Managed serving**
+
+An end-to-end Azure reference implementation separating governed feature engineering in Databricks/Unity Catalog from MLflow experiment tracking, Azure ML model registration, quality-gated promotion, and managed online inference. GitHub Actions uses OIDC for Azure authentication.
+
+**Verified deployment evidence (6 August 2026):** the repository documents a successful Databricks Lakeflow run, 569 Unity Catalog feature rows, 114 batch predictions, a registered model passing its quality gate, and an Azure ML managed endpoint with Entra authentication and a successful smoke test. The classifier uses the built-in breast-cancer demonstration dataset and is not for clinical use.
+
+**Engineering focus:** Azure Databricks, Unity Catalog, MLflow, Azure Machine Learning, Bicep, GitHub Actions OIDC, model governance, blue/green deployment, and drift monitoring.
+
+### [Nexus — Production-Oriented Agentic AI Platform](https://github.com/Kaido3016/Nexus)
+
+**LangGraph · RAG + text-to-SQL · pgvector · Kubernetes · AWS-ready**
+
+An internal knowledge and analytics assistant that routes questions between policy-document RAG and guarded read-only SQL, with Redis conversation memory, JWT authentication, response validation, citations, and end-to-end observability.
+
+**Reported evaluation and load-test evidence:** on a 16-question RAG evaluation, faithfulness 0.689, answer relevancy 0.743, context precision 0.724, context recall 0.700, route accuracy 0.812, and citation accuracy 0.750. A fake-LLM platform load test reported 2,387 requests with zero failures at 100 simulated users (54.2 requests/s; p95 190 ms). These load numbers measure platform overhead—not real-model generation latency—and the sample company/data are synthetic.
+
+**Engineering focus:** LangGraph, FastAPI, PostgreSQL/pgvector, guarded SQL, Redis, Prometheus, Grafana, OpenTelemetry, Docker, Kubernetes, Helm, Terraform, and CI evaluation gates.
+
+### [SafetyVision — Computer Vision Safety Monitoring API](https://github.com/Kaido3016/SafetyVision)
+
+**YOLO11 · Object detection · FastAPI · Alerting · Docker**
+
+A computer-vision service that detects mask compliance, persists detections, applies location-based alert rules, and exposes a dashboard and REST API.
+
+**Held-out test-set results reported in the repository:** YOLO11s achieved **0.880 mAP50** and **0.599 mAP50–95**, compared with baseline YOLO11n at 0.819 and 0.561 respectively. Reported inference was about 10 ms on an RTX 4060 Laptop GPU and about 130 ms in a CPU Docker container. The dataset contains 853 images; the rare incorrect-mask class is small, so its results require cautious interpretation.
+
+**Engineering focus:** dataset cleaning, leakage-aware splitting, controlled ablations, per-class error analysis, model serving, persistence, alerting, and containerization.
+
+### [VisionScale — Image Classification as an ML Service](https://github.com/Kaido3016/VisionScale)
+
+**PyTorch · ResNet18 · TorchScript · FastAPI · React**
+
+An image-classification service organized around the ML lifecycle: training, model export, API inference, web UI, containerization, CI/CD, and monitoring. The README describes ImageNet-1K classification, Grad-CAM explainability, batch prediction, and asynchronous jobs.
+
+**Metric discipline:** the README specifies a sub-200 ms p50 CPU-inference target; treat this as a target, not a measured result, unless a reproducible benchmark is published. Add the actual test-set accuracy and deployment evidence before presenting performance claims.
+
+### [MLOpsFlow — News Classification Pipeline](https://github.com/Kaido3016/MLOpsFlow)
+
+**scikit-learn · Hugging Face AG News · DVC · MLflow · FastAPI · Evidently**
+
+A text-classification lifecycle covering dataset validation, reproducible splits, experiment tracking, model selection, API serving, drift monitoring, Docker, and GitHub Actions. The README reports 71 automated tests and an accuracy quality gate above 0.87; publish the measured held-out score and CI run link alongside those claims.
+
+### [ModelOps Forge — Model Lifecycle & Drift Monitoring](https://github.com/Kaido3016/ModelOps-Forge)
+
+**scikit-learn · XGBoost · MLflow · FastAPI · PSI · Docker**
+
+A compact offline pipeline for reproducible training, experiment tracking, immutable model versions, quality-gated registration, API serving, and PSI drift detection.
+
+**Reported local results:** 19 tests passed; ROC-AUC 0.9859 on a 4,000-row synthetic dataset (3,200 train / 800 test). This demonstrates pipeline behavior on synthetic data, not expected performance on a production dataset.
+
+> **Repository provenance check:** some of these new repository READMEs still contain upstream clone URLs, badges, or author metadata naming other GitHub accounts. Before describing every component as independently authored, verify the original sources, preserve required licenses/attribution, and distinguish your own modifications from inherited code.
+
+---
+
 ## Technical toolkit
 
 **Languages & APIs:** Python · SQL · TypeScript · FastAPI · REST APIs
